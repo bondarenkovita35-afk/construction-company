@@ -1,0 +1,231 @@
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ================= BASE ================= */
+body {
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    background: #eef2f7;
+    color: #1f2933;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1440px;
+    margin: auto;
+    padding: 0 48px;
+}
+
+/* ================= HEADER ================= */
+.header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(238,242,247,0.75);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 0;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #0057ff;
+}
+
+.nav a {
+    margin-left: 36px;
+    text-decoration: none;
+    color: #1f2933;
+    font-size: 13px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+/* ================= HERO ================= */
+.hero {
+    position: relative;
+    padding-top: 200px;
+    padding-bottom: 180px;
+    overflow: hidden;
+
+    /* БАЗОВЫЙ ФОН */
+    background:
+        radial-gradient(
+            1200px 600px at 15% 20%,
+            rgba(0,87,255,0.18),
+            transparent 60%
+        ),
+        radial-gradient(
+            1000px 500px at 85% 30%,
+            rgba(0,180,255,0.15),
+            transparent 65%
+        ),
+        linear-gradient(
+            180deg,
+            #ffffff 0%,
+            #eef2f7 100%
+        );
+}
+
+/* СВЕТОВАЯ ВОЛНА */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    background: linear-gradient(
+        120deg,
+        transparent 40%,
+        rgba(0,87,255,0.12) 50%,
+        transparent 60%
+    );
+    animation: lightWave 18s linear infinite;
+}
+
+/* ИНЖЕНЕРНАЯ СЕТКА (СУПЕР ТОНКО) */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            to right,
+            rgba(0,0,0,0.04) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            to bottom,
+            rgba(0,0,0,0.04) 1px,
+            transparent 1px
+        );
+    background-size: 120px 120px;
+    opacity: 0.25;
+    pointer-events: none;
+}
+
+/* HERO TEXT */
+.hero h1 {
+    font-size: 72px;
+    font-weight: 800;
+    line-height: 1.05;
+    max-width: 900px;
+    margin-bottom: 36px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #4a5568;
+    max-width: 620px;
+    margin-bottom: 56px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ================= BUTTON ================= */
+.btn {
+    padding: 18px 56px;
+    background: linear-gradient(135deg, #0057ff, #00b4ff);
+    border: none;
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+}
+
+/* ================= STATS ================= */
+.stats {
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 80px;
+    padding: 120px 0;
+    text-align: center;
+}
+
+.stat span {
+    font-size: 56px;
+    font-weight: 800;
+    color: #0057ff;
+}
+
+.stat p {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #6b7280;
+}
+
+/* ================= SECTIONS ================= */
+.section {
+    padding: 180px 0;
+}
+
+.section h2 {
+    font-size: 44px;
+    margin-bottom: 100px;
+}
+
+/* ================= CARDS ================= */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 72px;
+}
+
+.card {
+    padding: 64px;
+    background: linear-gradient(
+        180deg,
+        #ffffff,
+        #f7f9fc
+    );
+    border: 1px solid #dbe2ec;
+}
+
+/* ================= FOOTER ================= */
+.footer {
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    padding: 52px;
+    color: #6b7280;
+}
+
+/* ================= ANIMATION ================= */
+@keyframes lightWave {
+    from { transform: translateX(-30%); }
+    to   { transform: translateX(30%); }
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .nav {
+        display: none;
+    }
+}
